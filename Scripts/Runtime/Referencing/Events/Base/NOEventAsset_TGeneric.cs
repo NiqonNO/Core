@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 using Sirenix.OdinInspector;
+using UnityEngine;
+using UnityEngine.Events;
 
 namespace NiqonNO.Core
 {
@@ -7,9 +9,13 @@ namespace NiqonNO.Core
     {
         private readonly HashSet<INOEventListener<T>> EventListeners = new();
 
+        [SerializeField] 
+        private UnityEvent<T> OnBeforeRaise;
+        
         [Button]
         public void Raise(T item)
         {
+            OnBeforeRaise?.Invoke(item);
             foreach (var listener in EventListeners)
             {
                 listener.OnEventRaised(item);
