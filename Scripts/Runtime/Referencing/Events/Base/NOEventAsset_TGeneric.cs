@@ -9,10 +9,10 @@ namespace NiqonNO.Core
     {
         private readonly HashSet<INOEventListener<T>> EventListeners = new();
 
-        [SerializeField] 
+        [SerializeField, PropertyOrder(float.MaxValue)] 
         private UnityEvent<T> OnBeforeRaise;
         
-        [Button]
+        [Button, PropertyOrder(float.MaxValue)]
         public void Raise(T item)
         {
             OnBeforeRaise?.Invoke(item);
