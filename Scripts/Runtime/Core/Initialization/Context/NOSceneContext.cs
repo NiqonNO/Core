@@ -4,14 +4,14 @@ using UnityEngine;
 
 namespace NiqonNO.Core
 {
-    public class NOSceneContext : NOMonoBehaviour, INOContext<NOManagerSO>, INOContext<NOManagerMonoBehaviour>
+    public class NOSceneContext : NOMonoBehaviour, INOContext<NOManagerSO>, INOContext<NOManagerMB>
     {
         [field: SerializeField]
         public bool MainScene { get; private set; }
         
         [field: SerializeField] 
-        public NOManagerMonoBehaviour[] MonoBehaviourManagers { get; private set; }
-        IEnumerable<NOManagerMonoBehaviour> INOContext<NOManagerMonoBehaviour>.Managers => MonoBehaviourManagers;
+        public NOManagerMB[] MonoBehaviourManagers { get; private set; }
+        IEnumerable<NOManagerMB> INOContext<NOManagerMB>.Managers => MonoBehaviourManagers;
         
         [field: SerializeField] 
         public NOManagerSO[] ScriptableObjectManagers { get; private set; }
@@ -28,7 +28,7 @@ namespace NiqonNO.Core
             if (!ScriptableObjectManagers.IsNullOrEmpty())
                 (this as INOContext<NOManagerSO>).RegisterServices();
             if (!MonoBehaviourManagers.IsNullOrEmpty())
-                (this as INOContext<NOManagerMonoBehaviour>).RegisterServices();
+                (this as INOContext<NOManagerMB>).RegisterServices();
 
             Container.ActivateScope(this);
         }
@@ -38,7 +38,7 @@ namespace NiqonNO.Core
             if (!ScriptableObjectManagers.IsNullOrEmpty())
                 (this as INOContext<NOManagerSO>).UnregisterServices();
             if (!MonoBehaviourManagers.IsNullOrEmpty())
-                (this as INOContext<NOManagerMonoBehaviour>).UnregisterServices();
+                (this as INOContext<NOManagerMB>).UnregisterServices();
             
             Container.DeactivateScope();
             

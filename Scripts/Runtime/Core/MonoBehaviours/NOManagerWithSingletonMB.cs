@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace NiqonNO.Core
 {
-	public abstract class NOManagerWithSingletonMonoBehaviour<T> : NOManagerMonoBehaviour where T : NOManagerMonoBehaviour
+	public abstract class NOManagerWithSingletonMB<T> : NOManagerMB where T : NOManagerMB
 	{
 		[ReadOnly, ShowInInspector, PropertyOrder(float.MinValue)]
 		protected static T Instance { get; private set; }

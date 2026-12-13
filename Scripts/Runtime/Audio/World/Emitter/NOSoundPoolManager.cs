@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace NiqonNO.Core.Audio.World
 {
-    public class NOSoundPoolManager : NOManagerMonoBehaviour, INOSoundEmitterPoolService
+    public class NOSoundPoolManager : NOManagerMB, INOSoundEmitterPoolService
     {
         private const int InitialPoolSize = 32;
         private readonly Queue<NOSoundEmitter> EmitterPool = new(InitialPoolSize);

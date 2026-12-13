@@ -2,7 +2,7 @@
 
 namespace NiqonNO.Core
 {
-    public abstract class NOInitializableMonoBehaviour : NOMonoBehaviour, INOInitializable
+    public abstract class NOInitializableMB : NOMonoBehaviour, INOInitializable
     {
         protected bool Initialized { get; private set; }
         protected event Action OnGameReadyEvent;

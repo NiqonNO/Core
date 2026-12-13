@@ -2,7 +2,7 @@ using NiqonNO.Core.Audio.Logic;
 
 namespace NiqonNO.Core.Audio.World
 {
-	public class NOAudioPlayer : NOInitializableMonoBehaviour
+	public class NOAudioPlayer : NOInitializableMB
 	{
 		[NOInject] private INOAudioService AudioManager;
 		[NOInject] private INOSoundEmitterPoolService EmitterPool;
